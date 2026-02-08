@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abu-Abdurrahman CodeVerge Technology | Innovating Digital Solutions</title>
+    <meta name="description" content="Abu-Abdurrahman CodeVerge Technology (RC-8640603). Innovating Digital Solutions with Excellence. Web Development, Software, Cyber Security, and more.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           VARIABLES & RESET
+           ========================================= */
+        :root {
+            --primary-blue: #007BA7; /* Cerulean Blue */
+            --electric-blue: #00BFFF; /* Electric Highlight */
+            --deep-black: #050505; /* Deepest Black */
+            --bg-dark: #0f1012; /* Matte Black */
+            --bg-card: rgba(30, 30, 35, 0.6); /* Glassy Charcoal */
+            --text-main: #ffffff;
+            --text-muted: #b0b0b0;
+            --gradient-blue: linear-gradient(135deg, var(--primary-blue), var(--electric-blue));
+            --gradient-dark: linear-gradient(180deg, var(--bg-dark) 0%, #000 100%);
+            --shadow-glow: 0 0 25px rgba(0, 191, 255, 0.15);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--deep-black);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.7;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 123, 167, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 191, 255, 0.05), transparent 25%);
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Utility Classes */
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .highlight {
+            color: var(--electric-blue);
+            text-shadow: 0 0 15px rgba(0, 191, 255, 0.4);
+        }
+
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           NAVIGATION
+           ========================================= */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: var(--glass-border);
+            padding: 15px 0;
+            transition: 0.3s;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        /* LOGO IMAGE STYLING */
+        .logo-img {
+            height: 50px; /* Adjust height as needed */
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .logo-text span {
+            color: var(--electric-blue);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            position: relative;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--electric-blue);
+            box-shadow: 0 0 10px var(--electric-blue);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--electric-blue);
+            cursor: pointer;
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px; /* For fixed nav */
+        }
+
+        /* Animated Grid Background */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            perspective: 1000px;
+            overflow: hidden;
+        }
+
+        .grid-lines {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background-image: 
+                linear-gradient(rgba(0, 191, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 191, 255, 0.05) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: rotateX(60deg);
+            animation: moveGrid 25s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: rotateX(60deg) translateY(0); }
+            100% { transform: rotateX(60deg) translateY(60px); }
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle, transparent 20%, var(--deep-black) 90%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .rc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 123, 167, 0.1);
+            border: 1px solid rgba(0, 191, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+            letter-spacing: 1.5px;
+            color: var(--electric-blue);
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            font-weight: 900;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(to right, #fff, var(--electric-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Premium Buttons */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            position: relative;
+            padding: 16px 45px;
+            background: var(--gradient-blue);
+            color: #fff;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0, 123, 167, 0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: #fff;
+            transition: var(--transition);
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .cta-btn:hover::before {
+            width: 100%;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 191, 255, 0.4);
+        }
+
+        .cta-btn-outline {
+            padding: 16px 45px;
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .cta-btn-outline:hover {
+            border-color: var(--electric-blue);
+            color: var(--electric-blue);
+            background: rgba(0, 191, 255, 0.05);
+        }
+
+        /* =========================================
+           ABOUT SECTION
+           ========================================= */
+        .section-header {
+            margin-bottom: 80px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--electric-blue);
+            box-shadow: 0 0 10px var(--electric-blue);
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            padding: 50px 35px;
+            border-radius: 20px;
+            border: var(--glass-border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--electric-blue);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(0, 191, 255, 0.1), transparent 40%);
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .info-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 123, 167, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--electric-blue);
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(0, 123, 167, 0.1);
+            transition: 0.4s;
+        }
+
+        .info-card:hover .card-icon {
+            background: var(--electric-blue);
+            color: #fff;
+            box-shadow: 0 0 25px var(--electric-blue);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .info-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .info-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* =========================================
+           SERVICES
+           ========================================= */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #0e0e0e;
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #1f1f1f;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card:hover {
+            background: #151515;
+            border-color: var(--electric-blue);
+            transform: translateY(-10px);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            transition: 0.4s;
+        }
+
+        .service-card:hover i {
+            color: var(--electric-blue);
+            text-shadow: 0 0 20px rgba(0, 191, 255, 0.6);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .service-card:hover h3 {
+            color: #fff;
+        }
+
+        .service-card p {
+            color: #777;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .service-card:hover p {
+            color: #aaa;
+        }
+
+        /* =========================================
+           LEADERSHIP (Image Placeholders)
+           ========================================= */
+        .leadership-section {
+            background: linear-gradient(0deg, #050505 0%, #0a0a0c 100%);
+            position: relative;
+        }
+
+        .leaders-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+        }
+
+        .leader-box {
+            position: relative;
+            width: 320px;
+            height: 480px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid #222;
+        }
+
+        .leader-img {
+            width: 100%;
+            height: 100%;
+            background: #111;
+            position: relative;
+        }
+
+        /* IMAGE STYLING */
+        .leader-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            filter: grayscale(80%); /* Artistic touch */
+        }
+
+        .leader-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 25px;
+            background: linear-gradient(to top, rgba(0, 123, 167, 0.95), rgba(0,0,0,0));
+            transform: translateY(140px);
+            transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Hover Effects */
+        .leader-box:hover {
+            box-shadow: 0 0 40px rgba(0, 191, 255, 0.2);
+            border-color: var(--electric-blue);
+        }
+
+        .leader-box:hover .leader-img img {
+            transform: scale(1.1);
+            filter: grayscale(0%); /* Full color on hover */
+        }
+
+        .leader-box:hover .leader-content {
+            transform: translateY(0);
+            background: linear-gradient(to top, #004e6b 0%, rgba(0, 123, 167, 0.8) 50%, transparent 100%);
+        }
+
+        .leader-role {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--electric-blue);
+            background: rgba(0,0,0,0.6);
+            padding: 4px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 10px;
+            border: 1px solid rgba(0, 191, 255, 0.3);
+        }
+
+        .leader-name {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .leader-bio {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.9rem;
+            margin-top: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.4s;
+            transition-delay: 0.1s;
+            line-height: 1.5;
+        }
+
+        .leader-box:hover .leader-bio {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           PRICING BANNER
+           ========================================= */
+        .pricing-section {
+            padding: 0 0 100px 0;
+        }
+        
+        .pricing-banner {
+            background: linear-gradient(135deg, #101010 0%, #1a1a20 100%);
+            border: 1px solid var(--primary-blue);
+            border-radius: 25px;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 123, 167, 0.1);
+        }
+
+        .pricing-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,191,255,0.05) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .pricing-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .pricing-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* =========================================
+           CONTACT
+           ========================================= */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 60px;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .icon-box {
+            min-width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--electric-blue);
+            margin-right: 25px;
+            transition: 0.3s;
+        }
+
+        .info-item:hover .icon-box {
+            background: var(--primary-blue);
+            color: #fff;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 20px rgba(0, 123, 167, 0.4);
+        }
+
+        .info-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .info-text p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .contact-form-wrapper {
+            flex: 1.5;
+            min-width: 300px;
+            background: #121215;
+            padding: 50px;
+            border-radius: 25px;
+            border: 1px solid #222;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #bbb;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            background: #080808;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--electric-blue);
+            background: #151515;
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.1);
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background: #020202;
+            padding: 80px 0 30px;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand span {
+            color: var(--electric-blue);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            color: #fff;
+            border: 1px solid #333;
+        }
+
+        .social-link:hover {
+            background: var(--electric-blue);
+            border-color: var(--electric-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 191, 255, 0.3);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #111;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.1rem; }
+            .leader-box { width: 100%; max-width: 350px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: #050505;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                transition: 0.4s;
+                border-left: 1px solid #222;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero h1 { font-size: 2.5rem; }
+            
+            .contact-container { flex-direction: column; }
+            
+            .contact-form-wrapper { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <!-- ======================================================== -->
+                <!-- 1. PLACEHOLDER FOR LOGO IMAGE                            -->
+                <!-- Replace 'https://via.placeholder.com/...' with your      -->
+                <!-- logo file path (e.g., 'images/logo.png')                 -->
+                <!-- ======================================================== -->
+                <img src="images/me.jpg" alt="Company Logo" class="logo-img">
+                <div class="logo-text">
+                    ABU-ABDURRAHMAN
+                    <span>CODEVERGE TECH</span>
+                </div>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#leadership">Leadership</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+                
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="grid-lines"></div>
+        </div>
+        
+        <div class="hero-content reveal">
+            <div class="rc-badge">
+                <i class="fas fa-check-circle"></i> RC-8640603
+            </div>
+            <h1>
+                Innovating Digital Solutions <br> 
+                <span class="gradient-text">With Excellence</span>
+            </h1>
+            <p>
+                We help businesses, institutions, and entrepreneurs transition from traditional processes 
+                to smart, secure, and fully digital systems.
+            </p>
+            <div class="btn-group">
+                <a href="#services" class="cta-btn">Explore Solutions</a>
+                <a href="#contact" class="cta-btn-outline">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-padding" id="about">
+        <div class="container">
+            <div class="text-center section-header reveal">
+                <h2>Who We Are</h2>
+            </div>
+            
+            <div class="reveal" style="text-align: center; margin-bottom: 60px;">
+                <p style="max-width: 800px; margin: 0 auto; color: #ccc; font-size: 1.1rem;">
+                    Founded on 11th December, 2023, and officially registered with the CAC on 31st July, 2025. 
+                    Abu-Abdurrahman CodeVerge Technology is a dynamic, innovation-driven software and technology company.
+                </p>
+            </div>
+            
+            <div class="mission-grid">
+                <div class="info-card reveal">
+                    <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Our Mission</h3>
+                    <p>To deliver world-class technology solutions that are secure, user-friendly, and results-driven, while helping our clients embrace digital transformation.</p>
+                </div>
+                <div class="info-card reveal">
+                    <div class="card-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Our Vision</h3>
+                    <p>To become a leading technology brand recognized for transforming ideas into impactful digital solutions, empowering businesses and communities.</p>
+                </div>
+                <div class="info-card reveal">
+                    <div class="card-icon"><i class="fas fa-gem"></i></div>
+                    <h3>Core Values</h3>
+                    <p>Innovation, Integrity, Excellence, Security, and Client Satisfaction are the pillars that guide every project we undertake.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section-padding" id="services" style="background: #0a0a0c;">
+        <div class="container">
+            <div class="text-center section-header reveal">
+                <h2>Our Services</h2>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card reveal">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Web Development</h3>
+                    <p>Corporate websites, E-learning platforms, E-commerce solutions, and Custom web apps tailored to your needs.</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card reveal">
+                    <i class="fas fa-code"></i>
+                    <h3>Software Development</h3>
+                    <p>Enterprise systems, School management systems, Desktop and Cloud-based applications built for scale.</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card reveal">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Cyber Security</h3>
+                    <p>System security assessment, Data protection solutions, and Cyber risk analysis to keep your assets safe.</p>
+                </div>
+                <!-- Service 4 -->
+                <div class="service-card reveal">
+                    <i class="fas fa-database"></i>
+                    <h3>Data Analysis</h3>
+                    <p>Data collection, processing, Business intelligence, and Database management for informed decisions.</p>
+                </div>
+                <!-- Service 5 -->
+                <div class="service-card reveal">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Graphic Design</h3>
+                    <p>Brand identity, Logo design, UI/UX design, and Marketing materials that standout.</p>
+                </div>
+                <!-- Service 6 -->
+                <div class="service-card reveal">
+                    <i class="fas fa-headset"></i>
+                    <h3>IT Consulting</h3>
+                    <p>Technology advisory, Digital transformation, and IT infrastructure planning and support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section class="section-padding leadership-section" id="leadership">
+        <div class="container">
+            <div class="text-center section-header reveal">
+                <h2>Leadership</h2>
+                <p style="color: #888; margin-top: 10px;">The minds behind the innovation</p>
+            </div>
+
+            <div class="leaders-grid">
+                <!-- CEO Box -->
+                <div class="leader-box reveal">
+                    <div class="leader-img">
+                        <!-- ======================================================== -->
+                        <!-- 2. PLACEHOLDER FOR CEO IMAGE                             -->
+                        <!-- Replace src link with your CEO image file path           -->
+                        <!-- ======================================================== -->
+                        <img src="images/file_0000000059ec71f89c3023467294aaff.png" alt="Aliyu Bashir Lawan">
+                    </div>
+                    <div class="leader-content">
+                        <span class="leader-role">Founder & CEO</span>
+                        <h3 class="leader-name">Aliyu Bashir Lawan</h3>
+                        <p class="leader-bio">
+                            Seasoned technology professional, Software Developer, and Data Analyst. Co-Founder of AliSun Mart & NextGen Digital Hub. Director of Logistics/ICT at Cluster Synergy Ltd.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- MD Box -->
+                <div class="leader-box reveal">
+                    <div class="leader-img">
+                        <!-- ======================================================== -->
+                        <!-- 3. PLACEHOLDER FOR MD IMAGE                              -->
+                        <!-- Replace src link with your MD image file path            -->
+                        <!-- ======================================================== -->
+                        <img src="images/IMG-20251107-WA0005.jpg" alt="Abdullahi Abubakar">
+                    </div>
+                    <div class="leader-content">
+                        <span class="leader-role">Managing Director</span>
+                        <h3 class="leader-name">Abdullahi Abubakar</h3>
+                        <p class="leader-bio">
+                            Expert in Crypto Trading and Market Analysis. Founder of El-Nafaty Phones Gallery, Co-Founder of NextGen Digital Hub. Strategic mindset driving financial growth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- A2CT Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="pricing-banner reveal">
+                <div class="pricing-content">
+                    <i class="fas fa-file-invoice-dollar pricing-icon"></i>
+                    <h2>Transparent Pricing & Agreements</h2>
+                    <p style="max-width: 700px; margin: 20px auto; color: #ccc;">
+                        We use the A2CT Pricing system to ensure professionalism and accountability. 
+                        Get verifiable digital receipts, structured business agreements, and secure QR code verification.
+                    </p>
+                    <a href="https://dambazau04.github.io/A2ctltd/" target="_blank" class="cta-btn">Visit A2CT Portal</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-padding" id="contact" style="background: #020202;">
+        <div class="container">
+            <div class="text-center section-header reveal">
+                <h2>Contact Us</h2>
+            </div>
+
+            <div class="contact-container reveal">
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <div class="info-item">
+                        <div class="icon-box">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4>Visit Us</h4>
+                            <p>Kwanar Dala Bus Station, Kano State, Nigeria.</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon-box">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4>Call Us</h4>
+                            <p>+234 810 790 7647<br>+234 907 597 7744</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon-box">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4>Email Us</h4>
+                            <p>a2ctltd@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form (WhatsApp Logic) -->
+                <div class="contact-form-wrapper">
+                    <h3 style="margin-bottom: 30px; color: #fff;">Send a Message</h3>
+                    <form id="whatsappForm">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Service Interested In</label>
+                            <select id="service" class="form-control">
+                                <option>Web Development</option>
+                                <option>Software Development</option>
+                                <option>Cyber Security</option>
+                                <option>Data Analysis</option>
+                                <option>Graphic Design</option>
+                                <option>IT Consulting</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea id="message" rows="4" class="form-control" placeholder="Describe your project..." required></textarea>
+                        </div>
+                        <button type="submit" class="cta-btn" style="width: 100%; border: none; cursor: pointer;">
+                            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3 class="footer-logo">ABU-ABDURRAHMAN <span>CODEVERGE</span></h3>
+                    <p style="color: #888; max-width: 300px;">Innovating Today. Empowering Tomorrow. Driving Digital Innovation with Integrity and Excellence.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4 style="margin-bottom: 20px;">Quick Links</h4>
+                    <ul style="color: #888; font-size: 0.95rem; line-height: 2.2;">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="https://dambazau04.github.io/A2ctltd/">A2CT Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 style="margin-bottom: 20px;">Legal</h4>
+                    <ul style="color: #888; font-size: 0.95rem; line-height: 2.2;">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">RC: 8640603</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Abu-Abdurrahman CodeVerge Technology. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 1. Mobile Navigation Toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const links = document.querySelectorAll('.nav-links li a');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Animate Icon
+            if(navLinks.classList.contains('active')) {
+                mobileToggle.innerHTML = '<i class="fas fa-times"></i>';
+            } else {
+                mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        // Close menu when link is clicked
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // 2. Scroll Animation (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 3. Navbar Blur Effect on Scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(5, 5, 5, 0.95)';
+                navbar.style.boxShadow = '0 5px 20px rgba(0,0,0,0.5)';
+            } else {
+                navbar.style.background = 'rgba(5, 5, 5, 0.85)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // 4. WhatsApp Form Logic
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get values
+            const name = document.getElementById('name').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+
+            // Define Phone Number (Your number from profile)
+            const phoneNumber = "2348107907647"; 
+
+            // Create formatted message
+            const formattedMessage = `*Hello Abu-Abdurrahman CodeVerge,*%0A%0A*Name:* ${name}%0A*Interest:* ${service}%0A*Message:*%0A${message}`;
+
+            // Redirect
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${formattedMessage}`;
+            window.open(whatsappURL, '_blank');
+        });
+    </script>
+</body>
+</html>
